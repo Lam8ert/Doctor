@@ -63,7 +63,7 @@ public class ArticleCrawlService {
             ));
 
             ChatResponse response = chatModel.call(prompt);
-            String result = response.getResult().getOutput().getContent();
+            String result = response.getResult().getOutput().getText();
 
             // 解析并保存文章
             articleCount = parseAndSaveArticles(result);

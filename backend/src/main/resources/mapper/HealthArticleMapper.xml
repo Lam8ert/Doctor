@@ -44,4 +44,9 @@
         ORDER BY published_at DESC
         LIMIT #{limit} OFFSET #{offset}
     </select>
+
+    <select id="countSearchByKeyword" resultType="long">
+        SELECT COUNT(*) FROM health_articles WHERE status = 1
+        AND (title LIKE CONCAT('%', #{keyword}, '%') OR summary LIKE CONCAT('%', #{keyword}, '%'))
+    </select>
 </mapper>

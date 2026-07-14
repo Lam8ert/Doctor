@@ -16,6 +16,14 @@ export const useUserStore = defineStore('user', () => {
     return res
   }
 
+  async function register(data) {
+    const res = await request.post('/user/register', data)
+    token.value = res.token
+    localStorage.setItem('token', res.token)
+    userInfo.value = res.user
+    return res
+  }
+
   async function logout() {
     token.value = ''
     userInfo.value = null
@@ -23,10 +31,24 @@ export const useUserStore = defineStore('user', () => {
   }
 
   async function fetchUserInfo() {
-    const res = await request.get('/user/info')
+    try {
+      const res = await request.get('/user/info')
+      userInfo.value = res
+      return res
+    } catch {
+      // 未登录或 token 过期
+      token.value = ''
+      userInfo.value = null
+      localStorage.removeItem('token')
+      return null
+    }
+  }
+
+  async function updateUserInfo(data) {
+    const res = await request.put('/user/info', data)
     userInfo.value = res
     return res
   }
 
-  return { token, userInfo, isLoggedIn, login, logout, fetchUserInfo }
+  return { token, userInfo, isLoggedIn, login, register, logout, fetchUserInfo, updateUserInfo }
 })

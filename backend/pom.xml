@@ -59,6 +59,12 @@
             <artifactId>spring-boot-starter-validation</artifactId>
         </dependency>
 
+        <!-- Actuator（提供健康检查 + ObservationRegistry） -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-actuator</artifactId>
+        </dependency>
+
         <!-- 持久层：MyBatis -->
         <dependency>
             <groupId>org.mybatis.spring.boot</groupId>

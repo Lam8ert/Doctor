@@ -58,7 +58,7 @@ public class RiskAssessmentAiService {
             ));
 
             ChatResponse response = chatModel.call(prompt);
-            String result = response.getResult().getOutput().getContent();
+            String result = response.getResult().getOutput().getText();
 
             return parseRiskResult(result);
 

@@ -43,7 +43,7 @@ public class ArticleServiceImpl implements ArticleService {
     public PageResponse<HealthArticle> searchArticles(String keyword, int page, int size) {
         int offset = (page - 1) * size;
         List<HealthArticle> records = articleMapper.searchByKeyword(keyword, offset, size);
-        long total = records.size(); // 简化处理
+        long total = articleMapper.countSearchByKeyword(keyword);
         return PageResponse.of(records, total, page, size);
     }
 }

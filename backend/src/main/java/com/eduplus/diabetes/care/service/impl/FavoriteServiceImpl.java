@@ -61,19 +61,9 @@ public class FavoriteServiceImpl implements FavoriteService {
     @Override
     public PageResponse<Map<String, Object>> getFavorites(Long userId, int page, int size) {
         int offset = (page - 1) * size;
-        List<ArticleFavorite> favorites = favoriteMapper.selectByUserId(userId, offset, size);
+        List<Map<String, Object>> favorites = favoriteMapper.selectByUserId(userId, offset, size);
         long total = favoriteMapper.countByUserId(userId);
-
-        List<Map<String, Object>> records = new ArrayList<>();
-        for (ArticleFavorite fav : favorites) {
-            Map<String, Object> item = new LinkedHashMap<>();
-            item.put("id", fav.getId());
-            item.put("articleId", fav.getArticleId());
-            item.put("createdAt", fav.getCreatedAt());
-            records.add(item);
-        }
-
-        return PageResponse.of(records, total, page, size);
+        return PageResponse.of(favorites, total, page, size);
     }
 
     @Override

@@ -62,7 +62,7 @@ public class DeepSeekService {
             Prompt prompt = new Prompt(messages);
             ChatResponse response = chatModel.call(prompt);
 
-            String result = response.getResult().getOutput().getContent();
+            String result = response.getResult().getOutput().getText();
             log.debug("DeepSeek 回复成功: length={}", result != null ? result.length() : 0);
             return result;
 

@@ -82,7 +82,7 @@ public class HealthPlanAiService {
             ));
 
             ChatResponse response = chatModel.call(prompt);
-            String result = response.getResult().getOutput().getContent();
+            String result = response.getResult().getOutput().getText();
 
             // 解析 JSON 并构建方案
             return parsePlanResult(result, user.getId());

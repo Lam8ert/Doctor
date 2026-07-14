@@ -18,9 +18,9 @@ public interface ArticleFavoriteMapper {
     ArticleFavorite selectByUserAndArticle(@Param("userId") Long userId,
                                           @Param("articleId") Long articleId);
 
-    List<ArticleFavorite> selectByUserId(@Param("userId") Long userId,
-                                         @Param("offset") int offset,
-                                         @Param("limit") int limit);
+    List<java.util.Map<String, Object>> selectByUserId(@Param("userId") Long userId,
+                                                       @Param("offset") int offset,
+                                                       @Param("limit") int limit);
 
     long countByUserId(Long userId);
 }

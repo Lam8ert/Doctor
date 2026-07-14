@@ -22,8 +22,10 @@
         SELECT * FROM article_favorites WHERE user_id = #{userId} AND article_id = #{articleId}
     </select>
 
-    <select id="selectByUserId" resultMap="BaseResultMap">
-        SELECT f.*, a.title, a.cover_image, a.summary
+    <select id="selectByUserId" resultType="java.util.LinkedHashMap">
+        SELECT f.id, f.user_id AS userId, f.article_id AS articleId,
+               f.created_at AS createdAt,
+               a.title, a.cover_image AS coverImage, a.summary
         FROM article_favorites f
         LEFT JOIN health_articles a ON f.article_id = a.id
         WHERE f.user_id = #{userId}

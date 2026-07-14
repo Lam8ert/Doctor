@@ -23,4 +23,6 @@ public interface HealthArticleMapper {
     List<HealthArticle> searchByKeyword(@Param("keyword") String keyword,
                                         @Param("offset") int offset,
                                         @Param("limit") int limit);
+
+    long countSearchByKeyword(@Param("keyword") String keyword);
 }

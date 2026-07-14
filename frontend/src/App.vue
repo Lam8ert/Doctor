@@ -12,10 +12,20 @@
 </template>
 
 <script setup>
-import { computed } from 'vue'
+import { computed, onMounted } from 'vue'
 import { useRoute } from 'vue-router'
+import { useUserStore } from '@/store'
 
 const route = useRoute()
-const hideTabBarRoutes = ['DoctorChat', 'ArticleDetail', 'CheckIn', 'RiskAssessment']
+const userStore = useUserStore()
+
+const hideTabBarRoutes = ['DoctorChat', 'ArticleDetail', 'CheckIn', 'RiskAssessment', 'Login']
 const showTabBar = computed(() => !hideTabBarRoutes.includes(route.name))
+
+// 初始化：如果已有 Token，自动拉取用户信息
+onMounted(async () => {
+  if (userStore.isLoggedIn && !userStore.userInfo) {
+    await userStore.fetchUserInfo()
+  }
+})
 </script>
