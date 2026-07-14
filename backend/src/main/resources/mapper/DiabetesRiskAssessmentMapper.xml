@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.eduplus.diabetes.care.mapper.DiabetesRiskAssessmentMapper">
+
+    <resultMap id="BaseResultMap" type="com.eduplus.diabetes.care.entity.DiabetesRiskAssessment">
+        <id column="id" property="id"/>
+        <result column="user_id" property="userId"/>
+        <result column="assessment_data" property="assessmentData"/>
+        <result column="risk_level" property="riskLevel"/>
+        <result column="risk_score" property="riskScore"/>
+        <result column="ai_suggestion" property="aiSuggestion"/>
+        <result column="created_at" property="createdAt"/>
+    </resultMap>
+
+    <insert id="insert" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO diabetes_risk_assessments (user_id, assessment_data, risk_level, risk_score, ai_suggestion)
+        VALUES (#{userId}, #{assessmentData}, #{riskLevel}, #{riskScore}, #{aiSuggestion})
+    </insert>
+
+    <select id="selectByUserId" resultMap="BaseResultMap">
+        SELECT * FROM diabetes_risk_assessments WHERE user_id = #{userId}
+        ORDER BY created_at DESC
+        <if test="limit != null">LIMIT #{limit}</if>
+    </select>
+</mapper>

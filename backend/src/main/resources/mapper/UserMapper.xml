@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.eduplus.diabetes.care.mapper.UserMapper">
+
+    <resultMap id="BaseResultMap" type="com.eduplus.diabetes.care.entity.User">
+        <id column="id" property="id"/>
+        <result column="username" property="username"/>
+        <result column="password" property="password"/>
+        <result column="nickname" property="nickname"/>
+        <result column="avatar" property="avatar"/>
+        <result column="phone" property="phone"/>
+        <result column="age" property="age"/>
+        <result column="height" property="height"/>
+        <result column="weight" property="weight"/>
+        <result column="dietary_habits" property="dietaryHabits"/>
+        <result column="fasting_blood_sugar" property="fastingBloodSugar"/>
+        <result column="blood_pressure_systolic" property="bloodPressureSystolic"/>
+        <result column="blood_pressure_diastolic" property="bloodPressureDiastolic"/>
+        <result column="is_active" property="isActive"/>
+        <result column="created_at" property="createdAt"/>
+        <result column="updated_at" property="updatedAt"/>
+    </resultMap>
+
+    <sql id="BaseColumns">
+        id, username, password, nickname, avatar, phone, age, height, weight,
+        dietary_habits, fasting_blood_sugar, blood_pressure_systolic, blood_pressure_diastolic,
+        is_active, created_at, updated_at
+    </sql>
+
+    <insert id="insert" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO users (username, password, nickname, avatar, phone, age, height, weight,
+                           dietary_habits, fasting_blood_sugar, blood_pressure_systolic, blood_pressure_diastolic)
+        VALUES (#{username}, #{password}, #{nickname}, #{avatar}, #{phone}, #{age}, #{height}, #{weight},
+                #{dietaryHabits}, #{fastingBloodSugar}, #{bloodPressureSystolic}, #{bloodPressureDiastolic})
+    </insert>
+
+    <select id="selectById" resultMap="BaseResultMap">
+        SELECT <include refid="BaseColumns"/> FROM users WHERE id = #{id}
+    </select>
+
+    <select id="selectByUsername" resultMap="BaseResultMap">
+        SELECT <include refid="BaseColumns"/> FROM users WHERE username = #{username}
+    </select>
+
+    <update id="updateById">
+        UPDATE users
+        <set>
+            <if test="nickname != null">nickname = #{nickname},</if>
+            <if test="avatar != null">avatar = #{avatar},</if>
+            <if test="phone != null">phone = #{phone},</if>
+            <if test="age != null">age = #{age},</if>
+            <if test="height != null">height = #{height},</if>
+            <if test="weight != null">weight = #{weight},</if>
+            <if test="dietaryHabits != null">dietary_habits = #{dietaryHabits},</if>
+            <if test="fastingBloodSugar != null">fasting_blood_sugar = #{fastingBloodSugar},</if>
+            <if test="bloodPressureSystolic != null">blood_pressure_systolic = #{bloodPressureSystolic},</if>
+            <if test="bloodPressureDiastolic != null">blood_pressure_diastolic = #{bloodPressureDiastolic},</if>
+        </set>
+        WHERE id = #{id}
+    </update>
+
+    <update id="updatePassword">
+        UPDATE users SET password = #{password} WHERE id = #{id}
+    </update>
+</mapper>

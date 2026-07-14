@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.eduplus.diabetes.care.mapper.HealthPlanMapper">
+
+    <resultMap id="BaseResultMap" type="com.eduplus.diabetes.care.entity.HealthPlan">
+        <id column="id" property="id"/>
+        <result column="user_id" property="userId"/>
+        <result column="diet_plan" property="dietPlan"/>
+        <result column="exercise_plan" property="exercisePlan"/>
+        <result column="sleep_plan" property="sleepPlan"/>
+        <result column="ai_advice" property="aiAdvice"/>
+        <result column="is_active" property="isActive"/>
+        <result column="version" property="version"/>
+        <result column="created_at" property="createdAt"/>
+        <result column="updated_at" property="updatedAt"/>
+    </resultMap>
+
+    <insert id="insert" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO health_plans (user_id, diet_plan, exercise_plan, sleep_plan, ai_advice, is_active, version)
+        VALUES (#{userId}, #{dietPlan}, #{exercisePlan}, #{sleepPlan}, #{aiAdvice}, #{isActive}, #{version})
+    </insert>
+
+    <select id="selectById" resultMap="BaseResultMap">
+        SELECT * FROM health_plans WHERE id = #{id}
+    </select>
+
+    <select id="selectActiveByUserId" resultMap="BaseResultMap">
+        SELECT * FROM health_plans WHERE user_id = #{userId} AND is_active = 1 ORDER BY version DESC LIMIT 1
+    </select>
+
+    <select id="selectByUserId" resultMap="BaseResultMap">
+        SELECT * FROM health_plans WHERE user_id = #{userId} ORDER BY version DESC
+    </select>
+
+    <update id="deactivateByUserId">
+        UPDATE health_plans SET is_active = 0 WHERE user_id = #{userId} AND is_active = 1
+    </update>
+</mapper>

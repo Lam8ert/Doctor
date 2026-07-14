@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.eduplus.diabetes.care.mapper.AiDoctorMapper">
+
+    <resultMap id="BaseResultMap" type="com.eduplus.diabetes.care.entity.AiDoctor">
+        <id column="id" property="id"/>
+        <result column="name" property="name"/>
+        <result column="title" property="title"/>
+        <result column="specialty" property="specialty"/>
+        <result column="introduction" property="introduction"/>
+        <result column="avatar" property="avatar"/>
+        <result column="personality" property="personality"/>
+        <result column="sort_order" property="sortOrder"/>
+        <result column="is_active" property="isActive"/>
+        <result column="created_at" property="createdAt"/>
+        <result column="updated_at" property="updatedAt"/>
+    </resultMap>
+
+    <select id="selectActiveDoctors" resultMap="BaseResultMap">
+        SELECT * FROM ai_doctors WHERE is_active = 1 ORDER BY sort_order ASC
+    </select>
+
+    <select id="selectById" resultMap="BaseResultMap">
+        SELECT * FROM ai_doctors WHERE id = #{id}
+    </select>
+</mapper>

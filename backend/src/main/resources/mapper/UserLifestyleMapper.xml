@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.eduplus.diabetes.care.mapper.UserLifestyleMapper">
+
+    <resultMap id="BaseResultMap" type="com.eduplus.diabetes.care.entity.UserLifestyle">
+        <id column="id" property="id"/>
+        <result column="user_id" property="userId"/>
+        <result column="sleep_habit" property="sleepHabit"/>
+        <result column="taste_preference" property="tastePreference"/>
+        <result column="work_type" property="workType"/>
+        <result column="work_description" property="workDescription"/>
+        <result column="created_at" property="createdAt"/>
+        <result column="updated_at" property="updatedAt"/>
+    </resultMap>
+
+    <insert id="insert" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO user_lifestyles (user_id, sleep_habit, taste_preference, work_type, work_description)
+        VALUES (#{userId}, #{sleepHabit}, #{tastePreference}, #{workType}, #{workDescription})
+    </insert>
+
+    <select id="selectByUserId" resultMap="BaseResultMap">
+        SELECT * FROM user_lifestyles WHERE user_id = #{userId}
+    </select>
+
+    <update id="updateByUserId">
+        UPDATE user_lifestyles
+        <set>
+            <if test="sleepHabit != null">sleep_habit = #{sleepHabit},</if>
+            <if test="tastePreference != null">taste_preference = #{tastePreference},</if>
+            <if test="workType != null">work_type = #{workType},</if>
+            <if test="workDescription != null">work_description = #{workDescription},</if>
+        </set>
+        WHERE user_id = #{userId}
+    </update>
+</mapper>

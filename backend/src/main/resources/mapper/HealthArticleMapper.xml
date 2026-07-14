@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.eduplus.diabetes.care.mapper.HealthArticleMapper">
+
+    <resultMap id="BaseResultMap" type="com.eduplus.diabetes.care.entity.HealthArticle">
+        <id column="id" property="id"/>
+        <result column="title" property="title"/>
+        <result column="summary" property="summary"/>
+        <result column="cover_image" property="coverImage"/>
+        <result column="content" property="content"/>
+        <result column="source_url" property="sourceUrl"/>
+        <result column="source_name" property="sourceName"/>
+        <result column="tags" property="tags"/>
+        <result column="status" property="status"/>
+        <result column="is_crawled" property="isCrawled"/>
+        <result column="published_at" property="publishedAt"/>
+        <result column="created_at" property="createdAt"/>
+        <result column="updated_at" property="updatedAt"/>
+    </resultMap>
+
+    <insert id="insert" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO health_articles (title, summary, cover_image, content, source_url, source_name, tags, status, is_crawled, published_at)
+        VALUES (#{title}, #{summary}, #{coverImage}, #{content}, #{sourceUrl}, #{sourceName}, #{tags}, #{status}, #{isCrawled}, #{publishedAt})
+    </insert>
+
+    <select id="selectById" resultMap="BaseResultMap">
+        SELECT * FROM health_articles WHERE id = #{id}
+    </select>
+
+    <select id="selectPublished" resultMap="BaseResultMap">
+        SELECT * FROM health_articles WHERE status = 1
+        ORDER BY published_at DESC
+        LIMIT #{limit} OFFSET #{offset}
+    </select>
+
+    <select id="countPublished" resultType="long">
+        SELECT COUNT(*) FROM health_articles WHERE status = 1
+    </select>
+
+    <select id="searchByKeyword" resultMap="BaseResultMap">
+        SELECT * FROM health_articles WHERE status = 1
+        AND (title LIKE CONCAT('%', #{keyword}, '%') OR summary LIKE CONCAT('%', #{keyword}, '%'))
+        ORDER BY published_at DESC
+        LIMIT #{limit} OFFSET #{offset}
+    </select>
+</mapper>
