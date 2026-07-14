@@ -1,0 +1,58 @@
+# ============================================================
+# 糖尿病防治健康管理 App · 后端配置
+# ============================================================
+
+# ── 服务器 ──────────────────────────────────────────────────
+server:
+  port: 8080
+
+# ── Spring 基本配置 ──────────────────────────────────────────
+spring:
+  application:
+    name: diabetes-care
+
+  # ── 数据源（MySQL 8.0） ──────────────────────────────────
+  datasource:
+    url: jdbc:mysql://localhost:3306/diabetes_care?useUnicode=true&characterEncoding=utf-8&serverTimezone=Asia/Shanghai&useSSL=false&allowPublicKeyRetrieval=true
+    username: root
+    password: 123456
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    hikari:
+      maximum-pool-size: 20
+      minimum-idle: 5
+      connection-timeout: 30000
+      idle-timeout: 600000
+
+  # ── Quartz 定时任务 ──────────────────────────────────────
+  quartz:
+    job-store-type: jdbc
+    jdbc:
+      initialize-schema: always
+    properties:
+      org.quartz.scheduler.instanceName: DiabetesCareScheduler
+      org.quartz.threadPool.threadCount: 5
+
+  # ── Spring AI（DeepSeek · 兼容 OpenAI API 格式） ─────────
+  ai:
+    openai:
+      api-key: ${DEEPSEEK_API_KEY:请在此处替换为你的DeepSeek API Key}
+      base-url: https://api.deepseek.com
+      chat:
+        options:
+          model: deepseek-chat
+          temperature: 0.7
+          max-tokens: 2048
+
+# ── MyBatis 配置 ────────────────────────────────────────────
+mybatis:
+  mapper-locations: classpath:mapper/*.xml
+  type-aliases-package: com.eduplus.diabetes.care.entity
+  configuration:
+    map-underscore-to-camel-case: true
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+
+# ── 日志 ────────────────────────────────────────────────────
+logging:
+  level:
+    com.eduplus.diabetes.care: debug
+    org.springframework.ai: debug
